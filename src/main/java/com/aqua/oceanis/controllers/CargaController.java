@@ -37,181 +37,355 @@ public class CargaController extends HttpServlet {
         try (PrintWriter out = response.getWriter()) {
             
             Carga carga;
-            Atraque atraque;
-            Cliente cliente;
+    Atraque atraque;
+    Cliente cliente;
 
-            CargaDAO cargaDAO = new CargaDAO();
-            RequestDispatcher req;
+    CargaDAO cargaDAO = new CargaDAO();
+    RequestDispatcher req;
 
-            HttpSession sesion = request.getSession(false);
+    // ==========================================
+    // VALIDAR SESIÓN
+    // ==========================================
 
-            if (sesion == null
-                    || sesion.getAttribute("sesion") == null
-                    || !(sesion.getAttribute("idusuario") instanceof Integer)) {
+    HttpSession sesion = request.getSession(false);
 
-                response.sendRedirect("login.jsp");
-                return;
+    if (sesion == null
+            || sesion.getAttribute("sesion") == null
+            || !(sesion.getAttribute("idusuario") instanceof Integer)) {
+
+        response.sendRedirect("login.jsp");
+        return;
+    }
+
+    int idusuario = (Integer) sesion.getAttribute("idusuario");
+    String usuario = sesion.getAttribute("sesion").toString();
+
+    // ==========================================
+    // MOSTRAR Y BUSCAR CARGAS
+    // ==========================================
+
+    if (request.getParameter("mostrar") != null) {
+
+        String texto = request.getParameter("texto");
+
+        if (texto == null || texto.trim().isEmpty()) {
+
+            request.setAttribute(
+                    "DatosCarga",
+                    cargaDAO.MostrarCargas()
+            );
+
+        } else {
+
+            request.setAttribute(
+                    "DatosCarga",
+                    cargaDAO.BuscarCargas(texto.trim())
+            );
+        }
+    }
+
+    // ==========================================
+    // GUARDAR CARGA
+    // ==========================================
+
+    if (request.getParameter("guardar") != null) {
+
+        try {
+
+            int idAtraque = Integer.parseInt(
+                    request.getParameter("atraque")
+            );
+
+            int idCliente = Integer.parseInt(
+                    request.getParameter("cliente")
+            );
+
+            String descripcion = request.getParameter("descripcion");
+
+            BigDecimal peso = new BigDecimal(
+                    request.getParameter("peso")
+            );
+
+            String unidad_medida = request.getParameter("unidad_medida");
+            String tipo = request.getParameter("tipo");
+
+            // VALIDAR UNIDAD DE MEDIDA
+
+            if (unidad_medida == null
+                    || !unidad_medida.matches("kg|t|lb")) {
+
+                throw new IllegalArgumentException(
+                        "Unidad de medida no válida."
+                );
             }
 
-            int idusuario = (Integer) sesion.getAttribute("idusuario");
-            String usuario = sesion.getAttribute("sesion").toString();
+            // VALIDAR PESO
 
-            // MOSTRAR CARGAS
+            if (peso.compareTo(BigDecimal.ZERO) <= 0) {
 
-            if (request.getParameter("mostrar") != null) {
-
-                if (request.getParameter("texto") == null) {
-
-                    request.setAttribute(
-                            "DatosCarga",
-                            cargaDAO.MostrarCargas()
-                    );
-
-                } else {
-
-                    request.setAttribute(
-                            "DatosCarga",
-                            cargaDAO.BuscarCargas(
-                                    request.getParameter("texto")
-                            )
-                    );
-                }
+                throw new IllegalArgumentException(
+                        "El peso debe ser mayor que cero."
+                );
             }
 
-            // GUARDAR CARGA
+            atraque = new Atraque(
+                    idAtraque,
+                    null, null, null, null, ""
+            );
 
-            if (request.getParameter("guardar") != null) {
+            cliente = new Cliente(
+                    idCliente,
+                    "", ""
+            );
 
-                atraque = new Atraque(
-                        Integer.parseInt(request.getParameter("atraque")),
-                        null, null, null, null, ""
-                );
+            carga = new Carga(
+                    0,
+                    atraque,
+                    cliente,
+                    descripcion,
+                    peso,
+                    unidad_medida,
+                    tipo
+            );
 
-                cliente = new Cliente(
-                        Integer.parseInt(request.getParameter("cliente")),
-                        "", ""
-                );
-
-                carga = new Carga(
-                        0,
-                        atraque,
-                        cliente,
-                        request.getParameter("descripcion"),
-                        new BigDecimal(request.getParameter("peso")),
-                        request.getParameter("tipo")
-                );
-
-                if (cargaDAO.InsertarCarga(carga, idusuario, usuario)) {
-
-                    request.setAttribute(
-                            "mensaje",
-                            "Carga registrada correctamente."
-                    );
-
-                } else {
-
-                    request.setAttribute(
-                            "error",
-                            "No se pudo registrar la carga. "
-                            + "Verifique que el atraque y el cliente estén activos."
-                    );
-                }
-            }
-
-            // MODIFICAR CARGA
-
-            if (request.getParameter("modificar") != null) {
-
-                atraque = new Atraque(
-                        Integer.parseInt(request.getParameter("atraque")),
-                        null, null, null, null, ""
-                );
-
-                cliente = new Cliente(
-                        Integer.parseInt(request.getParameter("cliente")),
-                        "", ""
-                );
-
-                carga = new Carga(
-                        Integer.parseInt(request.getParameter("id")),
-                        atraque,
-                        cliente,
-                        request.getParameter("descripcion"),
-                        new BigDecimal(request.getParameter("peso")),
-                        request.getParameter("tipo")
-                );
-
-                if (cargaDAO.ModificarCarga(carga, idusuario, usuario)) {
-
-                    request.setAttribute(
-                            "mensaje",
-                            "Carga modificada correctamente."
-                    );
-
-                } else {
-
-                    request.setAttribute(
-                            "error",
-                            "No se pudo modificar la carga. "
-                            + "Verifique el atraque, el cliente y el peso."
-                    );
-                }
-            }
-
-            // ELIMINAR CARGA
-
-            if (request.getParameter("eliminar") != null) {
-
-                carga = new Carga(
-                        Integer.parseInt(request.getParameter("id")),
-                        null,
-                        null,
-                        "",
-                        BigDecimal.ZERO,
-                        ""
-                );
-
-                int resultado = cargaDAO.EliminarCarga(
-                        carga, idusuario, usuario
-                );
-
-                if (resultado == 1) {
-
-                    request.setAttribute(
-                            "mensaje",
-                            "Carga eliminada correctamente."
-                    );
-
-                } else if (resultado == -2) {
-
-                    request.setAttribute(
-                            "error",
-                            "La carga no existe o ya fue eliminada."
-                    );
-
-                } else {
-
-                    request.setAttribute(
-                            "error",
-                            "Ocurrió un error al eliminar la carga."
-                    );
-                }
-            }
-
-            // ACTUALIZAR LISTADO
-
-            if (request.getParameter("guardar") != null
-                    || request.getParameter("modificar") != null
-                    || request.getParameter("eliminar") != null) {
+            if (cargaDAO.InsertarCarga(
+                    carga, idusuario, usuario)) {
 
                 request.setAttribute(
-                        "DatosCarga",
-                        cargaDAO.MostrarCargas()
+                        "mensaje",
+                        "Carga registrada correctamente."
+                );
+
+            } else {
+
+                request.setAttribute(
+                        "error",
+                        "No se pudo registrar la carga. "
+                        + "Verifique el atraque, el cliente, "
+                        + "el peso y la unidad de medida."
                 );
             }
 
-            req = request.getRequestDispatcher("VistaCarga.jsp");
-            req.forward(request, response);
+        } catch (NumberFormatException ex) {
+
+            request.setAttribute(
+                    "error",
+                    "El peso o los identificadores ingresados "
+                    + "no tienen un formato numérico válido."
+            );
+
+        } catch (IllegalArgumentException ex) {
+
+            request.setAttribute(
+                    "error",
+                    ex.getMessage()
+            );
+        }
+    }
+
+    // ==========================================
+    // MODIFICAR CARGA
+    // ==========================================
+
+    if (request.getParameter("modificar") != null) {
+
+        try {
+
+            int id = Integer.parseInt(
+                    request.getParameter("id")
+            );
+
+            int idAtraque = Integer.parseInt(
+                    request.getParameter("atraque")
+            );
+
+            int idCliente = Integer.parseInt(
+                    request.getParameter("cliente")
+            );
+
+            String descripcion = request.getParameter("descripcion");
+
+            BigDecimal peso = new BigDecimal(
+                    request.getParameter("peso")
+            );
+
+            String unidad_medida = request.getParameter("unidad_medida");
+            String tipo = request.getParameter("tipo");
+
+            // VALIDAR UNIDAD DE MEDIDA
+
+            if (unidad_medida == null
+                    || !unidad_medida.matches("kg|t|lb")) {
+
+                throw new IllegalArgumentException(
+                        "Unidad de medida no válida."
+                );
+            }
+
+            // VALIDAR PESO
+
+            if (peso.compareTo(BigDecimal.ZERO) <= 0) {
+
+                throw new IllegalArgumentException(
+                        "El peso debe ser mayor que cero."
+                );
+            }
+
+            atraque = new Atraque(
+                    idAtraque,
+                    null, null, null, null, ""
+            );
+
+            cliente = new Cliente(
+                    idCliente,
+                    "", ""
+            );
+
+            carga = new Carga(
+                    id,
+                    atraque,
+                    cliente,
+                    descripcion,
+                    peso,
+                    unidad_medida,
+                    tipo
+            );
+
+            if (cargaDAO.ModificarCarga(
+                    carga, idusuario, usuario)) {
+
+                request.setAttribute(
+                        "mensaje",
+                        "Carga modificada correctamente."
+                );
+
+            } else {
+
+                request.setAttribute(
+                        "error",
+                        "No se pudo modificar la carga. "
+                        + "Verifique el atraque, el cliente, "
+                        + "el peso y la unidad de medida."
+                );
+            }
+
+        } catch (NumberFormatException ex) {
+
+            request.setAttribute(
+                    "error",
+                    "El peso o los identificadores ingresados "
+                    + "no tienen un formato numérico válido."
+            );
+
+        } catch (IllegalArgumentException ex) {
+
+            request.setAttribute(
+                    "error",
+                    ex.getMessage()
+            );
+        }
+    }
+
+    // ==========================================
+    // ELIMINAR CARGA (BORRADO LÓGICO)
+    // ==========================================
+
+    if (request.getParameter("eliminar") != null) {
+
+        try {
+
+            int id = Integer.parseInt(
+                    request.getParameter("id")
+            );
+
+            carga = new Carga(
+                    id,
+                    null,
+                    null,
+                    "",
+                    BigDecimal.ZERO,
+                    "",
+                    ""
+            );
+
+            int resultado = cargaDAO.EliminarCarga(
+                    carga, idusuario, usuario
+            );
+
+            if (resultado == 1) {
+
+                request.setAttribute(
+                        "mensaje",
+                        "Carga eliminada correctamente."
+                );
+
+            } else if (resultado == -2) {
+
+                request.setAttribute(
+                        "error",
+                        "La carga no existe o ya fue eliminada."
+                );
+
+            } else {
+
+                request.setAttribute(
+                        "error",
+                        "Ocurrió un error al eliminar la carga."
+                );
+            }
+
+        } catch (NumberFormatException ex) {
+
+            request.setAttribute(
+                    "error",
+                    "El identificador de la carga no es válido."
+            );
+        }
+    }
+
+    // ==========================================
+    // ACTUALIZAR LISTADO DESPUÉS DE OPERACIONES
+    // ==========================================
+
+    if (request.getParameter("guardar") != null
+            || request.getParameter("modificar") != null
+            || request.getParameter("eliminar") != null) {
+
+        request.setAttribute(
+                "DatosCarga",
+                cargaDAO.MostrarCargas()
+        );
+    }
+
+    // ==========================================
+    // CARGAR ATRAQUES PARA LOS MODALES
+    // ==========================================
+
+    AtraqueDAO atraqueDAO = new AtraqueDAO();
+
+    request.setAttribute(
+            "DatosAtraque",
+            atraqueDAO.MostrarAtraques()
+    );
+
+    // ==========================================
+    // CARGAR CLIENTES PARA LOS MODALES
+    // ==========================================
+
+    ClienteDAO clienteDAO = new ClienteDAO();
+
+    request.setAttribute(
+            "DatosCliente",
+            clienteDAO.MostrarClientes()
+    );
+
+    // ==========================================
+    // MOSTRAR VISTA
+    // ==========================================
+
+    req = request.getRequestDispatcher("VistaCarga.jsp");
+    req.forward(request, response);
+
 
         }
     }

@@ -221,7 +221,7 @@
 
                     <div class="ocean-history-filter-actions">
 
-                        <button type="submit" class="btn btn-search">
+                        <button type="submit" class="btn btn-primary">
 
                             <i class="fa-solid fa-magnifying-glass"></i>
                             Buscar

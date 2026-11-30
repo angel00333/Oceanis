@@ -228,20 +228,42 @@ public class AtraqueController extends HttpServlet {
                 }
             }
 
-            // ACTUALIZAR LISTADO
+            
+        // ACTUALIZAR LISTADO DESPUÉS DE LAS OPERACIONES
 
-            if (request.getParameter("guardar") != null
-                    || request.getParameter("modificar") != null
-                    || request.getParameter("eliminar") != null) {
+                if (request.getParameter("guardar") != null
+                        || request.getParameter("modificar") != null
+                        || request.getParameter("eliminar") != null) {
+
+                    request.setAttribute(
+                            "DatosAtraque",
+                            atraqueDAO.MostrarAtraques()
+                    );
+                }
+
+                // CARGAR BARCOS PARA LOS MODALES
+
+                BarcoDAO barcoDAO = new BarcoDAO();
 
                 request.setAttribute(
-                        "DatosAtraque",
-                        atraqueDAO.MostrarAtraques()
+                        "DatosBarco",
+                        barcoDAO.MostrarBarcos()
                 );
-            }
 
-            req = request.getRequestDispatcher("VistaAtraque.jsp");
-            req.forward(request, response);
+                // CARGAR MUELLES PARA LOS MODALES
+
+                MuelleDAO muelleDAO = new MuelleDAO();
+
+                request.setAttribute(
+                        "DatosMuelle",
+                        muelleDAO.MostrarMuelles()
+                );
+
+                // MOSTRAR VISTA
+
+                req = request.getRequestDispatcher("VistaAtraque.jsp");
+                req.forward(request, response);
+
 
         }
     }

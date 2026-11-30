@@ -1687,3 +1687,1164 @@ h1, h2, h3, h4, h5, h6 {
         width: 100%;
     }
 }
+
+
+/* ==========================================
+   OCEANIS SYSTEM - MODALES
+   ========================================== */
+
+.ocean-page-subtitle {
+    color: #94A3B8;
+    font-size: 14px;
+    margin: 8px 0 0;
+}
+
+.ocean-empty-message {
+    color: #94A3B8;
+}
+
+/* MODAL */
+
+.ocean-modal {
+    background: #101B2D;
+    color: #E2E8F0;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.ocean-modal .modal-header {
+    padding: 20px 25px;
+    border-bottom: 1px solid #334155;
+}
+
+.ocean-modal .modal-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #E4DFBC;
+    font-size: 21px;
+}
+
+.ocean-modal .modal-title i {
+    color: #E4DFBC;
+}
+
+.ocean-modal .modal-body {
+    padding: 25px;
+}
+
+.ocean-modal .form-label {
+    color: #CBD5E1;
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+.ocean-modal .form-control,
+.ocean-modal .form-select {
+    background: #162237;
+    border: 1px solid #334155;
+    color: #E2E8F0;
+    padding: 12px 15px;
+    border-radius: 6px;
+}
+
+.ocean-modal .form-control:focus,
+.ocean-modal .form-select:focus {
+    background: #1C2C43;
+    border-color: #829AB1;
+    color: #FFFFFF;
+    box-shadow: none;
+}
+
+.ocean-modal .form-control::placeholder {
+    color: #829AB1;
+}
+
+.ocean-modal .form-select option {
+    background: #162237;
+    color: #FFFFFF;
+}
+
+.ocean-modal .modal-footer {
+    padding: 18px 25px;
+    border-top: 1px solid #334155;
+    gap: 10px;
+}
+
+.ocean-modal .btn-primary {
+    background: #486581;
+    border-color: #486581;
+}
+
+.ocean-modal .btn-primary:hover {
+    background: #627D98;
+    border-color: #627D98;
+}
+
+.ocean-modal .btn-secondary {
+    background: #293D59;
+    border-color: #334155;
+    color: #E2E8F0;
+}
+
+.ocean-modal .btn-secondary:hover {
+    background: #334155;
+}
+
+.ocean-modal .btn-close:focus {
+    box-shadow: 0 0 0 2px #829AB1;
+}
+
+/* ACCIONES DE LA TABLA */
+
+.ocean-table td .btn {
+    margin: 2px;
+}
+
+@media (max-width: 576px) {
+
+    .ocean-modal .modal-header,
+    .ocean-modal .modal-body,
+    .ocean-modal .modal-footer {
+        padding: 18px;
+    }
+
+    .ocean-modal .modal-title {
+        font-size: 18px;
+    }
+}
+
+
+/* ==========================================
+   OCEANIS SYSTEM - ESTADOS DE MUELLES
+   ========================================== */
+
+.ocean-muelle-estado {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* DISPONIBLE */
+
+.ocean-muelle-disponible {
+    background: rgba(63, 168, 138, 0.15);
+    color: #70D7B3;
+    border: 1px solid #3FA88A;
+}
+
+/* OCUPADO */
+
+.ocean-muelle-ocupado {
+    background: rgba(214, 164, 91, 0.15);
+    color: #E7C489;
+    border: 1px solid #D6A45B;
+}
+
+/* EN MANTENIMIENTO */
+
+.ocean-muelle-mantenimiento {
+    background: rgba(100, 149, 237, 0.15);
+    color: #91B6F4;
+    border: 1px solid #6495ED;
+}
+
+/* FUERA DE SERVICIO */
+
+.ocean-muelle-fuera {
+    background: rgba(195, 107, 115, 0.15);
+    color: #E99BA3;
+    border: 1px solid #C36B73;
+}
+
+/* ICONO DEL PUERTO */
+
+#tablaMuelles td .fa-anchor {
+    color: #829AB1;
+    margin-right: 7px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .ocean-muelle-estado {
+        padding: 6px 9px;
+        font-size: 11px;
+    }
+
+}
+
+
+/* ==========================================
+   OCEANIS SYSTEM - CLIENTES
+   ========================================== */
+
+.ocean-cliente-icon {
+    color: #829AB1;
+    margin-right: 9px;
+}
+
+.ocean-cliente-phone-icon {
+    color: #70D7B3;
+    margin-right: 9px;
+}
+
+#tablaClientes td {
+    vertical-align: middle;
+}
+
+#tablaClientes td .btn {
+    margin: 2px;
+}
+
+/* ==========================================
+   OCEANIS SYSTEM - PUERTOS
+   ========================================== */
+
+.ocean-puerto-icon {
+    color: #829AB1;
+    margin-right: 9px;
+}
+
+.ocean-puerto-location-icon {
+    color: #70D7B3;
+    margin-right: 9px;
+}
+
+#tablaPuertos td {
+    vertical-align: middle;
+}
+
+#tablaPuertos td .btn {
+    margin: 2px;
+}
+
+/* ACCIONES */
+
+#tablaPuertos td:last-child {
+    white-space: nowrap;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    #tablaPuertos {
+        min-width: 650px;
+    }
+
+}
+
+
+/* ==========================================
+   OCEANIS SYSTEM - CARGAS
+   ========================================== */
+
+#tablaCargas {
+    min-width: 1000px;
+}
+
+#tablaCargas td {
+    vertical-align: middle;
+}
+
+.ocean-carga-atraque-icon {
+    color: #829AB1;
+    margin-right: 7px;
+}
+
+.ocean-carga-cliente-icon {
+    color: #829AB1;
+    margin-right: 7px;
+}
+
+.ocean-carga-descripcion {
+    min-width: 180px;
+    max-width: 300px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.ocean-carga-peso {
+    font-weight: 600;
+    color: #70D7B3;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.ocean-carga-tipo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 11px;
+    background: rgba(100, 149, 237, 0.12);
+    border: 1px solid #486581;
+    border-radius: 6px;
+    color: #A9C5E3;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ocean-carga-acciones {
+    white-space: nowrap;
+}
+
+.ocean-carga-acciones .btn {
+    margin: 2px;
+}
+
+.ocean-carga-ayuda {
+    display: block;
+    margin-top: 7px;
+    color: #94A3B8;
+    font-size: 12px;
+}
+
+/* MODALES DE CARGAS */
+
+#modalNuevaCarga .modal-dialog,
+#modalEditarCarga .modal-dialog {
+    max-width: 560px;
+}
+
+#modalNuevaCarga textarea,
+#modalEditarCarga textarea {
+    resize: vertical;
+    min-height: 95px;
+}
+
+@media (max-width: 576px) {
+
+    #modalNuevaCarga .modal-dialog,
+    #modalEditarCarga .modal-dialog {
+        max-width: none;
+    }
+
+}
+
+
+/* ==========================================
+   OCEANIS SYSTEM - MODALES DE ATRAQUES
+   REDUCIR ALTURA Y MANTENER BOTONES VISIBLES
+   ========================================== */
+
+#modalNuevoAtraque .modal-dialog,
+#modalEditarAtraque .modal-dialog {
+    max-width: 580px;
+    max-height: calc(100dvh - 30px);
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+#modalNuevoAtraque .modal-content,
+#modalEditarAtraque .modal-content {
+    max-height: calc(100dvh - 30px);
+    display: flex;
+    flex-direction: column;
+}
+
+#modalNuevoAtraque form,
+#modalEditarAtraque form {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+#modalNuevoAtraque .modal-body,
+#modalEditarAtraque .modal-body {
+    padding: 18px 24px;
+    overflow-y: auto;
+    min-height: 0;
+}
+
+/* REDUCIR ESPACIOS ENTRE CAMPOS */
+
+#modalNuevoAtraque .mb-3,
+#modalEditarAtraque .mb-3 {
+    margin-bottom: 12px !important;
+}
+
+#modalNuevoAtraque .form-label,
+#modalEditarAtraque .form-label {
+    margin-bottom: 6px;
+}
+
+#modalNuevoAtraque .form-control,
+#modalNuevoAtraque .form-select,
+#modalEditarAtraque .form-control,
+#modalEditarAtraque .form-select {
+    padding: 9px 12px;
+}
+
+/* BOTONES SIEMPRE VISIBLES */
+
+#modalNuevoAtraque .modal-footer,
+#modalEditarAtraque .modal-footer {
+    flex-shrink: 0;
+    padding: 12px 20px;
+    background: #101B2D;
+    border-top: 1px solid #334155;
+}
+
+/* ENCABEZADO */
+
+#modalNuevoAtraque .modal-header,
+#modalEditarAtraque .modal-header {
+    flex-shrink: 0;
+    padding: 15px 24px;
+}
+
+/* PANTALLAS PEQUEÑAS */
+
+@media (max-width: 576px) {
+
+    #modalNuevoAtraque .modal-dialog,
+    #modalEditarAtraque .modal-dialog {
+        max-width: none;
+        margin: 10px;
+    }
+
+    #modalNuevoAtraque .modal-content,
+    #modalEditarAtraque .modal-content {
+        max-height: calc(100dvh - 20px);
+    }
+
+}
+
+
+/* ==========================================
+   OCEANIS SYSTEM - MODALES DE CARGAS
+   ========================================== */
+
+#modalNuevaCarga .modal-dialog,
+#modalEditarCarga .modal-dialog {
+    max-width: 560px;
+    max-height: calc(100dvh - 30px);
+    margin-top: 15px;
+    margin-bottom: 15px;
+}
+
+/* CONTENEDOR DEL MODAL */
+
+#modalNuevaCarga .modal-content,
+#modalEditarCarga .modal-content {
+    max-height: calc(100dvh - 30px);
+    display: flex;
+    flex-direction: column;
+}
+
+/* FORMULARIO */
+
+#modalNuevaCarga form,
+#modalEditarCarga form {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* ÁREA DESPLAZABLE */
+
+#modalNuevaCarga .modal-body,
+#modalEditarCarga .modal-body {
+    padding: 18px 24px;
+    overflow-y: auto;
+    min-height: 0;
+}
+
+/* REDUCIR ESPACIOS ENTRE CAMPOS */
+
+#modalNuevaCarga .mb-3,
+#modalEditarCarga .mb-3 {
+    margin-bottom: 12px !important;
+}
+
+#modalNuevaCarga .form-label,
+#modalEditarCarga .form-label {
+    margin-bottom: 6px;
+}
+
+#modalNuevaCarga .form-control,
+#modalNuevaCarga .form-select,
+#modalEditarCarga .form-control,
+#modalEditarCarga .form-select {
+    padding: 9px 12px;
+}
+
+/* TEXTAREA MÁS COMPACTO */
+
+#modalNuevaCarga textarea,
+#modalEditarCarga textarea {
+    min-height: 70px;
+    resize: vertical;
+}
+
+/* ENCABEZADO */
+
+#modalNuevaCarga .modal-header,
+#modalEditarCarga .modal-header {
+    flex-shrink: 0;
+    padding: 15px 24px;
+}
+
+/* BOTONES FIJOS EN LA PARTE INFERIOR */
+
+#modalNuevaCarga .modal-footer,
+#modalEditarCarga .modal-footer {
+    flex-shrink: 0;
+    padding: 12px 20px;
+    background: #101B2D;
+    border-top: 1px solid #334155;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 576px) {
+
+    #modalNuevaCarga .modal-dialog,
+    #modalEditarCarga .modal-dialog {
+        max-width: none;
+        margin: 10px;
+    }
+
+    #modalNuevaCarga .modal-content,
+    #modalEditarCarga .modal-content {
+        max-height: calc(100dvh - 20px);
+    }
+}
+
+
+/* ==========================================
+   OCEANIS SYSTEM
+   DASHBOARD OPERATIVO
+   ========================================== */
+
+/* FILTROS */
+
+.ocean-dashboard-filtros {
+    margin-bottom: 24px;
+}
+
+.ocean-dashboard-filtros .ocean-panel-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ocean-filtros-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: flex-end;
+    margin-top: 20px;
+}
+
+.ocean-filtro-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1 1 180px;
+    min-width: 160px;
+}
+
+.ocean-filtro-campo label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #CBD5E1;
+}
+
+.ocean-filtro-campo .form-control,
+.ocean-filtro-campo .form-select {
+    background: #162237;
+    border: 1px solid #334155;
+    color: #E2E8F0;
+    border-radius: 7px;
+    padding: 11px 13px;
+    min-height: 44px;
+    color-scheme: dark;
+}
+
+.ocean-filtro-campo .form-control:focus,
+.ocean-filtro-campo .form-select:focus {
+    background: #1C2C43;
+    border-color: #829AB1;
+    color: #FFFFFF;
+    box-shadow: none;
+}
+
+.ocean-filtro-campo .form-select option {
+    background: #162237;
+    color: #FFFFFF;
+}
+
+.ocean-filtro-acciones {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.ocean-filtro-acciones .btn {
+    min-height: 44px;
+    padding: 10px 16px;
+    font-weight: 600;
+}
+
+.ocean-filtro-acciones .btn-primary {
+    background: #486581;
+    border-color: #486581;
+    color: #FFFFFF;
+}
+
+.ocean-filtro-acciones .btn-primary:hover {
+    background: #627D98;
+    border-color: #627D98;
+    color: #FFFFFF;
+}
+
+.ocean-filtro-acciones .btn-secondary {
+    background: #293D59;
+    border-color: #334155;
+    color: #E2E8F0;
+}
+
+/* RANGO DEL PERÍODO */
+
+.ocean-periodo-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    padding: 12px 16px;
+    background: #162237;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #CBD5E1;
+}
+
+.ocean-periodo-info i {
+    color: #70D7B3;
+}
+
+.ocean-periodo-info strong {
+    color: #E4DFBC;
+}
+
+/* PESO TOTAL */
+
+.ocean-peso-total {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+}
+
+.ocean-peso-total small {
+    font-size: 16px;
+    font-weight: 500;
+    color: #94A3B8;
+}
+
+/* ==========================================
+   GRÁFICO LINEAL
+   ========================================== */
+
+.ocean-grafico-panel {
+    margin-bottom: 24px;
+}
+
+.ocean-grafico-anio {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 14px;
+    background: #162237;
+    border: 1px solid #334155;
+    border-radius: 7px;
+    color: #E4DFBC;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.ocean-grafico-leyenda {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 18px 0 10px;
+}
+
+.ocean-grafico-leyenda span {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    color: #CBD5E1;
+}
+
+.ocean-grafico-leyenda i {
+    display: inline-block;
+    width: 24px;
+    height: 4px;
+    border-radius: 4px;
+}
+
+.ocean-leyenda-atraques {
+    background: #70D7B3;
+}
+
+.ocean-leyenda-cargas {
+    background: #91B6F4;
+}
+
+.ocean-grafico-contenedor {
+    width: 100%;
+    min-width: 0;
+    min-height: 320px;
+    padding: 12px 5px;
+    background: #0B1525;
+    border: 1px solid #27364C;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#graficoOperaciones {
+    display: block;
+    width: 100%;
+    height: 320px;
+}
+
+/* RESUMEN BAJO EL GRÁFICO */
+
+.ocean-grafico-resumen {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.ocean-grafico-resumen article {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 17px;
+    background: #162237;
+    border: 1px solid #334155;
+    border-radius: 9px;
+}
+
+.ocean-grafico-resumen article span {
+    font-size: 12px;
+    color: #94A3B8;
+}
+
+.ocean-grafico-resumen article strong {
+    font-size: 22px;
+    font-weight: 700;
+    color: #E4DFBC;
+    overflow-wrap: anywhere;
+}
+
+/* INDICADORES */
+
+.ocean-dashboard-stats {
+    margin-bottom: 24px;
+}
+
+.ocean-dashboard-secondary {
+    margin-top: 24px;
+    margin-bottom: 24px;
+}
+
+.ocean-dashboard-stats .ocean-stat-card h2 {
+    overflow-wrap: anywhere;
+}
+
+/* TABLA */
+
+.ocean-dashboard-table {
+    margin-top: 24px;
+}
+
+.ocean-dashboard-table .ocean-table {
+    min-width: 730px;
+}
+
+.ocean-dashboard-table td {
+    vertical-align: middle;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 992px) {
+
+    .ocean-filtro-campo {
+        flex: 1 1 220px;
+    }
+
+    .ocean-grafico-resumen {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .ocean-filtros-form {
+        gap: 12px;
+    }
+
+    .ocean-filtro-campo {
+        flex: 1 1 100%;
+    }
+
+    .ocean-filtro-acciones {
+        width: 100%;
+    }
+
+    .ocean-filtro-acciones .btn {
+        flex: 1;
+    }
+
+    .ocean-grafico-resumen {
+        grid-template-columns: 1fr;
+    }
+
+    .ocean-grafico-resumen article {
+        padding: 14px;
+    }
+
+    .ocean-grafico-resumen article strong {
+        font-size: 19px;
+    }
+
+    .ocean-grafico-leyenda {
+        justify-content: flex-start;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .ocean-filtro-acciones {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ocean-filtro-acciones .btn {
+        width: 100%;
+    }
+
+    .ocean-grafico-contenedor {
+        padding: 8px 0;
+    }
+
+    .ocean-grafico-resumen {
+        gap: 9px;
+    }
+
+}
+
+/* ==========================================
+   OCEANIS SYSTEM
+   MEJORAS DE DISTRIBUCIÓN DEL DASHBOARD
+   ========================================== */
+
+/* CONTENEDOR PRINCIPAL */
+
+.ocean-dashboard-container {
+    max-width: 1450px;
+    padding: 45px 5% 40px;
+}
+
+/* SEPARACIÓN ENTRE SECCIONES */
+
+.ocean-dashboard-container > .ocean-dashboard-header {
+    margin-bottom: 35px;
+}
+
+.ocean-dashboard-container > .ocean-dashboard-filtros {
+    margin-bottom: 35px !important;
+}
+
+.ocean-dashboard-container > .ocean-dashboard-stats {
+    margin-bottom: 35px !important;
+}
+
+.ocean-dashboard-container > .ocean-grafico-panel {
+    margin-bottom: 35px !important;
+}
+
+.ocean-dashboard-container > .ocean-dashboard-summary {
+    margin-bottom: 35px !important;
+}
+
+.ocean-dashboard-container > .ocean-dashboard-secondary {
+    margin-top: 0;
+    margin-bottom: 35px !important;
+}
+
+.ocean-dashboard-container > .ocean-dashboard-table {
+    margin-top: 0;
+    margin-bottom: 30px;
+}
+
+/* ==========================================
+   PANEL DE FILTROS
+   ========================================== */
+
+.ocean-dashboard-filtros {
+    padding: 28px 30px;
+    background: #101B2D;
+    border: 1px solid #334155;
+    border-radius: 12px;
+}
+
+.ocean-dashboard-filtros .ocean-panel-header {
+    margin-bottom: 20px;
+}
+
+/* DISTRIBUCIÓN HORIZONTAL */
+
+.ocean-dashboard-filtros .ocean-filtros-form {
+    display: grid !important;
+    grid-template-columns:
+        minmax(0, 1.2fr)
+        minmax(0, 1fr)
+        minmax(0, 0.8fr)
+        auto;
+    align-items: end;
+    gap: 20px;
+    margin-top: 0;
+    width: 100%;
+}
+
+/* CAMPOS */
+
+.ocean-dashboard-filtros .ocean-filtro-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 100%;
+    min-width: 0;
+}
+
+.ocean-dashboard-filtros .ocean-filtro-campo label {
+    color: #CBD5E1;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 0;
+}
+
+/* INPUTS OSCUROS */
+
+.ocean-dashboard-filtros .ocean-filtro-campo .form-control,
+.ocean-dashboard-filtros .ocean-filtro-campo .form-select {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+
+    background-color: #162237 !important;
+    color: #E2E8F0 !important;
+
+    border: 1px solid #334155 !important;
+    border-radius: 7px;
+
+    font-size: 15px;
+    box-shadow: none !important;
+    color-scheme: dark;
+}
+
+.ocean-dashboard-filtros .ocean-filtro-campo .form-control:focus,
+.ocean-dashboard-filtros .ocean-filtro-campo .form-select:focus {
+    background-color: #1C2C43 !important;
+    border-color: #829AB1 !important;
+    color: #FFFFFF !important;
+}
+
+/* OPCIONES DE SELECT */
+
+.ocean-dashboard-filtros .form-select option {
+    background-color: #162237;
+    color: #FFFFFF;
+}
+
+/* BOTONES */
+
+.ocean-dashboard-filtros .ocean-filtro-acciones {
+    display: flex;
+    align-items: end;
+    gap: 10px;
+    flex-wrap: nowrap;
+}
+
+.ocean-dashboard-filtros .ocean-filtro-acciones .btn {
+    min-height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    white-space: nowrap;
+    border-radius: 7px;
+}
+
+/* RANGO CONSULTADO */
+
+.ocean-dashboard-filtros .ocean-periodo-info {
+    margin-top: 24px;
+    padding: 13px 16px;
+    border-radius: 8px;
+    background: #162237;
+    border: 1px solid #334155;
+}
+
+/* ==========================================
+   TARJETAS DE INDICADORES
+   ========================================== */
+
+.ocean-dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.ocean-dashboard-stats .ocean-stat-card {
+    min-width: 0;
+    min-height: 170px;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.ocean-dashboard-stats .ocean-stat-top {
+    margin-bottom: 25px;
+}
+
+.ocean-dashboard-stats .ocean-stat-card h2 {
+    font-size: clamp(28px, 2.6vw, 42px);
+    line-height: 1.15;
+    margin-bottom: 12px;
+}
+
+/* ==========================================
+   GRÁFICO
+   ========================================== */
+
+.ocean-grafico-panel {
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.ocean-grafico-panel .ocean-panel-header {
+    margin-bottom: 15px;
+}
+
+.ocean-grafico-panel .ocean-panel-description {
+    margin-bottom: 22px;
+}
+
+.ocean-grafico-contenedor {
+    margin-top: 15px;
+}
+
+/* ==========================================
+   PANELES INFERIORES
+   ========================================== */
+
+.ocean-dashboard-summary {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.ocean-dashboard-summary .ocean-dashboard-panel {
+    padding: 30px;
+    border-radius: 12px;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 1200px) {
+
+    .ocean-dashboard-filtros .ocean-filtros-form {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .ocean-dashboard-filtros .ocean-filtro-acciones {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 992px) {
+
+    .ocean-dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ocean-dashboard-filtros .ocean-filtros-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ocean-dashboard-summary {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .ocean-dashboard-container {
+        padding: 30px 5% 25px;
+    }
+
+    .ocean-dashboard-filtros {
+        padding: 22px;
+    }
+
+    .ocean-dashboard-filtros .ocean-filtros-form {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .ocean-dashboard-filtros .ocean-filtro-acciones {
+        grid-column: auto;
+        flex-wrap: wrap;
+    }
+
+    .ocean-grafico-panel {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .ocean-dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .ocean-dashboard-filtros .ocean-filtro-acciones {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ocean-dashboard-filtros .ocean-filtro-acciones .btn {
+        width: 100%;
+    }
+}

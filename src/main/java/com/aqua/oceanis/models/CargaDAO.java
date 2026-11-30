@@ -11,6 +11,7 @@ public class CargaDAO {
 
     Connection conectar() throws SQLException, ClassNotFoundException {
         Class.forName(con.getDriver());
+
         return DriverManager.getConnection(
                 con.getUrl(),
                 con.getUser(),
@@ -18,7 +19,42 @@ public class CargaDAO {
         );
     }
 
+    // ==========================================
+    // VALIDAR UNIDAD DE MEDIDA
+    // ==========================================
+
+    private boolean UnidadValida(String unidad) {
+        return "kg".equals(unidad)
+                || "t".equals(unidad)
+                || "lb".equals(unidad);
+    }
+
+    // ==========================================
+    // VALIDAR DATOS DE CARGA
+    // ==========================================
+
+    private boolean DatosValidos(Carga carga) {
+
+        return carga != null
+                && carga.getAtraque() != null
+                && carga.getCliente() != null
+                && carga.getAtraque().getId() > 0
+                && carga.getCliente().getId() > 0
+                && carga.getPeso() != null
+                && carga.getPeso().compareTo(BigDecimal.ZERO) > 0
+                && carga.getPeso().scale() <= 2
+                && carga.getPeso().precision()
+                   - carga.getPeso().scale() <= 10
+                && UnidadValida(carga.getUnidad_medida())
+                && carga.getDescripcion() != null
+                && !carga.getDescripcion().trim().isEmpty()
+                && carga.getTipo() != null
+                && !carga.getTipo().trim().isEmpty();
+    }
+
+    // ==========================================
     // REGISTRAR ACTIVIDAD
+    // ==========================================
 
     private void RegistrarActividad(
             Connection conexion,
@@ -50,10 +86,13 @@ public class CargaDAO {
         }
     }
 
+    // ==========================================
     // VALIDAR ATRAQUE ACTIVO
+    // ==========================================
 
     private boolean AtraqueActivo(
-            Connection conexion, int idatraque) throws SQLException {
+            Connection conexion,
+            int idatraque) throws SQLException {
 
         String consulta = "SELECT a.id FROM atraques a "
                 + "INNER JOIN barcos b ON a.idbarco = b.id "
@@ -77,10 +116,13 @@ public class CargaDAO {
         }
     }
 
+    // ==========================================
     // VALIDAR CLIENTE ACTIVO
+    // ==========================================
 
     private boolean ClienteActivo(
-            Connection conexion, int idcliente) throws SQLException {
+            Connection conexion,
+            int idcliente) throws SQLException {
 
         String consulta = "SELECT id FROM clientes "
                 + "WHERE id = ? AND activo = 1 FOR UPDATE";
@@ -96,14 +138,19 @@ public class CargaDAO {
         }
     }
 
+    // ==========================================
     // INSERTAR CARGA
+    // ==========================================
 
     public boolean InsertarCarga(
-            Carga carga, int idusuario, String usuario) {
+            Carga carga,
+            int idusuario,
+            String usuario) {
 
         String consulta = "INSERT INTO cargas "
-                + "(idatraque, idcliente, descripcion, peso, tipo) "
-                + "VALUES (?, ?, ?, ?, ?)";
+                + "(idatraque, idcliente, descripcion, "
+                + "peso, unidad_medida, tipo) "
+                + "VALUES (?, ?, ?, ?, ?, ?)";
 
         try (Connection conexion = conectar()) {
 
@@ -111,17 +158,17 @@ public class CargaDAO {
 
             try {
 
-                if (carga.getAtraque() == null
-                        || carga.getCliente() == null
-                        || carga.getPeso() == null
-                        || carga.getPeso().compareTo(BigDecimal.ZERO) <= 0) {
+                // VALIDAR DATOS
 
+                if (!DatosValidos(carga)) {
                     conexion.rollback();
                     return false;
                 }
 
                 int idatraque = carga.getAtraque().getId();
                 int idcliente = carga.getCliente().getId();
+
+                // VALIDAR RELACIONES
 
                 if (!AtraqueActivo(conexion, idatraque)
                         || !ClienteActivo(conexion, idcliente)) {
@@ -141,7 +188,8 @@ public class CargaDAO {
                     ps.setInt(2, idcliente);
                     ps.setString(3, carga.getDescripcion());
                     ps.setBigDecimal(4, carga.getPeso());
-                    ps.setString(5, carga.getTipo());
+                    ps.setString(5, carga.getUnidad_medida());
+                    ps.setString(6, carga.getTipo());
 
                     if (ps.executeUpdate() != 1) {
                         throw new SQLException(
@@ -161,6 +209,8 @@ public class CargaDAO {
                     }
                 }
 
+                // REGISTRAR EN HISTORIAL
+
                 RegistrarActividad(
                         conexion,
                         idusuario,
@@ -169,6 +219,10 @@ public class CargaDAO {
                         idGenerado,
                         "Se registró la carga: "
                         + carga.getDescripcion()
+                        + " | Peso: "
+                        + carga.getPeso().toPlainString()
+                        + " "
+                        + carga.getUnidad_medida()
                 );
 
                 conexion.commit();
@@ -185,14 +239,22 @@ public class CargaDAO {
         }
     }
 
+    // ==========================================
     // MODIFICAR CARGA
+    // ==========================================
 
     public boolean ModificarCarga(
-            Carga carga, int idusuario, String usuario) {
+            Carga carga,
+            int idusuario,
+            String usuario) {
 
-        String consulta = "UPDATE cargas "
-                + "SET idatraque = ?, idcliente = ?, "
-                + "descripcion = ?, peso = ?, tipo = ? "
+        String consulta = "UPDATE cargas SET "
+                + "idatraque = ?, "
+                + "idcliente = ?, "
+                + "descripcion = ?, "
+                + "peso = ?, "
+                + "unidad_medida = ?, "
+                + "tipo = ? "
                 + "WHERE id = ? AND activo = 1";
 
         try (Connection conexion = conectar()) {
@@ -201,10 +263,10 @@ public class CargaDAO {
 
             try {
 
-                if (carga.getAtraque() == null
-                        || carga.getCliente() == null
-                        || carga.getPeso() == null
-                        || carga.getPeso().compareTo(BigDecimal.ZERO) <= 0) {
+                // VALIDAR DATOS
+
+                if (!DatosValidos(carga)
+                        || carga.getId() <= 0) {
 
                     conexion.rollback();
                     return false;
@@ -212,6 +274,8 @@ public class CargaDAO {
 
                 int idatraque = carga.getAtraque().getId();
                 int idcliente = carga.getCliente().getId();
+
+                // VALIDAR RELACIONES
 
                 if (!AtraqueActivo(conexion, idatraque)
                         || !ClienteActivo(conexion, idcliente)) {
@@ -229,8 +293,9 @@ public class CargaDAO {
                     ps.setInt(2, idcliente);
                     ps.setString(3, carga.getDescripcion());
                     ps.setBigDecimal(4, carga.getPeso());
-                    ps.setString(5, carga.getTipo());
-                    ps.setInt(6, carga.getId());
+                    ps.setString(5, carga.getUnidad_medida());
+                    ps.setString(6, carga.getTipo());
+                    ps.setInt(7, carga.getId());
 
                     resultado = ps.executeUpdate();
                 }
@@ -240,6 +305,8 @@ public class CargaDAO {
                     return false;
                 }
 
+                // REGISTRAR EN HISTORIAL
+
                 RegistrarActividad(
                         conexion,
                         idusuario,
@@ -248,6 +315,10 @@ public class CargaDAO {
                         carga.getId(),
                         "Se modificó la carga: "
                         + carga.getDescripcion()
+                        + " | Peso: "
+                        + carga.getPeso().toPlainString()
+                        + " "
+                        + carga.getUnidad_medida()
                 );
 
                 conexion.commit();
@@ -264,14 +335,18 @@ public class CargaDAO {
         }
     }
 
-    // ELIMINAR CARGA (BORRADO LÓGICO)
-
+    // ==========================================
+    // ELIMINAR CARGA - BORRADO LÓGICO
+    //
     //  1 = Eliminada correctamente
     // -1 = Error
     // -2 = No existe o ya está desactivada
+    // ==========================================
 
     public int EliminarCarga(
-            Carga carga, int idusuario, String usuario) {
+            Carga carga,
+            int idusuario,
+            String usuario) {
 
         try (Connection conexion = conectar()) {
 
@@ -303,7 +378,8 @@ public class CargaDAO {
                 }
 
                 String consulta = "UPDATE cargas "
-                        + "SET activo = 0, fecha_eliminacion = NOW() "
+                        + "SET activo = 0, "
+                        + "fecha_eliminacion = NOW() "
                         + "WHERE id = ? AND activo = 1";
 
                 int resultado;
@@ -319,6 +395,8 @@ public class CargaDAO {
                     conexion.rollback();
                     return -2;
                 }
+
+                // REGISTRAR EN HISTORIAL
 
                 RegistrarActividad(
                         conexion,
@@ -344,7 +422,39 @@ public class CargaDAO {
         }
     }
 
+    // ==========================================
+    // CONSTRUIR OBJETO CARGA
+    // ==========================================
+
+    private Carga ConstruirCarga(
+            ResultSet rs,
+            AtraqueDAO atraqueDAO,
+            ClienteDAO clienteDAO) throws SQLException {
+
+        Atraque atraque =
+                atraqueDAO.ObtenerAtraquePorId(
+                        rs.getInt("idatraque")
+                );
+
+        Cliente cliente =
+                clienteDAO.ObtenerClientePorId(
+                        rs.getInt("idcliente")
+                );
+
+        return new Carga(
+                rs.getInt("id"),
+                atraque,
+                cliente,
+                rs.getString("descripcion"),
+                rs.getBigDecimal("peso"),
+                rs.getString("unidad_medida"),
+                rs.getString("tipo")
+        );
+    }
+
+    // ==========================================
     // MOSTRAR CARGAS ACTIVAS
+    // ==========================================
 
     public ArrayList<Carga> MostrarCargas() {
 
@@ -368,23 +478,10 @@ public class CargaDAO {
 
             while (rs.next()) {
 
-                Atraque atraque =
-                        atraqueDAO.ObtenerAtraquePorId(
-                                rs.getInt("idatraque")
-                        );
-
-                Cliente cliente =
-                        clienteDAO.ObtenerClientePorId(
-                                rs.getInt("idcliente")
-                        );
-
-                Carga carga = new Carga(
-                        rs.getInt("id"),
-                        atraque,
-                        cliente,
-                        rs.getString("descripcion"),
-                        rs.getBigDecimal("peso"),
-                        rs.getString("tipo")
+                Carga carga = ConstruirCarga(
+                        rs,
+                        atraqueDAO,
+                        clienteDAO
                 );
 
                 lista.add(carga);
@@ -392,12 +489,17 @@ public class CargaDAO {
 
         } catch (Exception ex) {
             ex.printStackTrace();
+            throw new RuntimeException(
+                    "Error al mostrar las cargas.", ex
+            );
         }
 
         return lista;
     }
 
+    // ==========================================
     // BUSCAR CARGAS ACTIVAS
+    // ==========================================
 
     public ArrayList<Carga> BuscarCargas(String texto) {
 
@@ -411,7 +513,8 @@ public class CargaDAO {
                 + "AND cl.activo = 1 "
                 + "AND (c.descripcion LIKE ? "
                 + "OR c.tipo LIKE ? "
-                + "OR cl.nombre LIKE ?) "
+                + "OR cl.nombre LIKE ? "
+                + "OR c.unidad_medida LIKE ?) "
                 + "ORDER BY c.id DESC";
 
         try (Connection conexion = conectar();
@@ -423,6 +526,7 @@ public class CargaDAO {
             ps.setString(1, buscar);
             ps.setString(2, buscar);
             ps.setString(3, buscar);
+            ps.setString(4, buscar);
 
             AtraqueDAO atraqueDAO = new AtraqueDAO();
             ClienteDAO clienteDAO = new ClienteDAO();
@@ -431,23 +535,10 @@ public class CargaDAO {
 
                 while (rs.next()) {
 
-                    Atraque atraque =
-                            atraqueDAO.ObtenerAtraquePorId(
-                                    rs.getInt("idatraque")
-                            );
-
-                    Cliente cliente =
-                            clienteDAO.ObtenerClientePorId(
-                                    rs.getInt("idcliente")
-                            );
-
-                    Carga carga = new Carga(
-                            rs.getInt("id"),
-                            atraque,
-                            cliente,
-                            rs.getString("descripcion"),
-                            rs.getBigDecimal("peso"),
-                            rs.getString("tipo")
+                    Carga carga = ConstruirCarga(
+                            rs,
+                            atraqueDAO,
+                            clienteDAO
                     );
 
                     lista.add(carga);
@@ -456,12 +547,17 @@ public class CargaDAO {
 
         } catch (Exception ex) {
             ex.printStackTrace();
+            throw new RuntimeException(
+                    "Error al buscar cargas.", ex
+            );
         }
 
         return lista;
     }
 
+    // ==========================================
     // OBTENER CARGA POR ID
+    // ==========================================
 
     public Carga ObtenerCargaPorId(int id) {
 
@@ -488,29 +584,19 @@ public class CargaDAO {
                     AtraqueDAO atraqueDAO = new AtraqueDAO();
                     ClienteDAO clienteDAO = new ClienteDAO();
 
-                    Atraque atraque =
-                            atraqueDAO.ObtenerAtraquePorId(
-                                    rs.getInt("idatraque")
-                            );
-
-                    Cliente cliente =
-                            clienteDAO.ObtenerClientePorId(
-                                    rs.getInt("idcliente")
-                            );
-
-                    carga = new Carga(
-                            rs.getInt("id"),
-                            atraque,
-                            cliente,
-                            rs.getString("descripcion"),
-                            rs.getBigDecimal("peso"),
-                            rs.getString("tipo")
+                    carga = ConstruirCarga(
+                            rs,
+                            atraqueDAO,
+                            clienteDAO
                     );
                 }
             }
 
         } catch (Exception ex) {
             ex.printStackTrace();
+            throw new RuntimeException(
+                    "Error al obtener la carga.", ex
+            );
         }
 
         return carga;

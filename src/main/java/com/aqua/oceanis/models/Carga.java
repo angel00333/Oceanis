@@ -8,17 +8,19 @@ public class Carga {
     Cliente cliente;
     String descripcion;
     BigDecimal peso;
+    private String unidad_medida;
     String tipo;
 
     public Carga() {
     }
 
-    public Carga(int id, Atraque atraque, Cliente cliente, String descripcion, BigDecimal peso, String tipo) {
+    public Carga(int id, Atraque atraque, Cliente cliente, String descripcion, BigDecimal peso,String unidad_medida, String tipo) {
         this.id = id;
         this.atraque = atraque;
         this.cliente = cliente;
         this.descripcion = descripcion;
         this.peso = peso;
+        this.unidad_medida = unidad_medida;
         this.tipo = tipo;
     }
 
@@ -60,6 +62,14 @@ public class Carga {
 
     public void setPeso(BigDecimal peso) {
         this.peso = peso;
+    }
+
+    public String getUnidad_medida() {
+        return unidad_medida;
+    }
+
+    public void setUnidad_medida(String unidad_medida) {
+        this.unidad_medida = unidad_medida;
     }
 
     public String getTipo() {

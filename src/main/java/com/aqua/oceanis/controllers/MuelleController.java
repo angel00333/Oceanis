@@ -14,6 +14,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import com.aqua.oceanis.models.*;
 import jakarta.servlet.http.HttpSession;
+import java.util.ArrayList;
 
 /**
  *
@@ -187,15 +188,25 @@ public class MuelleController extends HttpServlet {
 
         // ACTUALIZAR LISTADO DESPUÉS DE LAS OPERACIONES
 
-        if (request.getParameter("guardar") != null
-                || request.getParameter("modificar") != null
-                || request.getParameter("eliminar") != null) {
+            if (request.getParameter("guardar") != null
+            || request.getParameter("modificar") != null
+            || request.getParameter("eliminar") != null) {
 
-            request.setAttribute(
-                    "DatosMuelle",
-                    muelleDAO.MostrarMuelles()
-            );
-        }
+        request.setAttribute(
+                "DatosMuelle",
+                muelleDAO.MostrarMuelles()
+        );
+}
+
+        // CARGAR PUERTOS ACTIVOS PARA LOS MODALES
+
+        PuertoDAO puertoDAO = new PuertoDAO();
+
+        ArrayList<Puerto> listaPuertos = puertoDAO.MostrarPuertos();
+
+        request.setAttribute("DatosPuerto", listaPuertos);
+
+        // MOSTRAR VISTA
 
         req = request.getRequestDispatcher("VistaMuelle.jsp");
         req.forward(request, response);
