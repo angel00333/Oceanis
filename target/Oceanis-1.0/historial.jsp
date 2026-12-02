@@ -101,6 +101,63 @@
 
         <link href="resources/css/Oceanis_dark.css"
               rel="stylesheet" type="text/css"/>
+
+        <!-- ÚNICOS ESTILOS NUEVOS: PAGINACIÓN COMPACTA -->
+        <style>
+        .ocean-paginacion-compacta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .ocean-paginacion-resumen {
+            color: #98a2ba;
+            font-size: 13px;
+        }
+
+        .ocean-paginacion-controles {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .ocean-paginacion-boton {
+            min-width: 36px;
+            height: 40px;
+            padding: 0 10px;
+            border: 1px solid #64708a;
+            border-radius: 5px;
+            color: #bec7da;
+            background-color: transparent;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .ocean-paginacion-boton:hover:not(:disabled) {
+            background-color: #28334f;
+            color: #fff;
+        }
+
+        .ocean-paginacion-boton.activa {
+            background-color: #496588;
+            border-color: #91a8c9;
+            color: #fff;
+        }
+
+        .ocean-paginacion-boton:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .ocean-paginacion-boton:focus-visible {
+            outline: 2px solid #b9d2f6;
+            outline-offset: 2px;
+        }
+    </style>
     </head>
 
     <body class="ocean-dashboard-page">
@@ -350,9 +407,16 @@
 
                     </div>
 
-                    <!-- PAGINACIÓN REUTILIZABLE -->
+                    <!-- PAGINACIÓN COMPACTA: IGUAL A VISTACARGA -->
 
-                    <jsp:include page="resources/components/pagination.jsp"/>
+                    <div id="paginacionHistorial"
+                         class="ocean-paginacion-compacta"
+                         aria-label="Paginación del historial">
+                        <span class="ocean-paginacion-resumen" id="resumenPaginacionHistorial"></span>
+                        <nav class="ocean-paginacion-controles"
+                             id="controlesPaginacionHistorial"
+                             aria-label="Páginas del historial"></nav>
+                    </div>
 
                 </div>
 
@@ -382,7 +446,75 @@
         </main>
 
         <script src="resources/js/bootstrap.bundle.min.js"></script>
-        <script src="resources/js/pagination.js"></script>
+        <!-- PAGINACIÓN LOCAL: NO MODIFICA resources/js/pagination.js -->
+        <script>
+        function iniciarPaginacion(idTabla, filasPorPagina) {
+            const tabla = document.getElementById(idTabla);
+            const resumen = document.getElementById("resumenPaginacionHistorial");
+            const controles = document.getElementById("controlesPaginacionHistorial");
+
+            if (!tabla || !tabla.tBodies.length || !resumen || !controles) {
+                return;
+            }
+
+            const filas = Array.from(tabla.tBodies[0].rows);
+            const porPagina = Math.max(1, Math.floor(Number(filasPorPagina) || 20));
+            const totalRegistros = filas.length;
+            const totalPaginas = Math.ceil(totalRegistros / porPagina);
+            const maximoBotones = 6;
+            let paginaActual = 1;
+
+            function agregarBoton(etiqueta, paginaDestino, deshabilitado, activo, descripcion) {
+                const boton = document.createElement("button");
+                boton.type = "button";
+                boton.className = "ocean-paginacion-boton" + (activo ? " activa" : "");
+                boton.textContent = etiqueta;
+                boton.disabled = deshabilitado;
+                boton.setAttribute("aria-label", descripcion);
+
+                if (activo) {
+                    boton.setAttribute("aria-current", "page");
+                }
+
+                boton.addEventListener("click", function () {
+                    mostrarPagina(paginaDestino);
+                });
+                controles.appendChild(boton);
+            }
+
+            function mostrarPagina(numero) {
+                paginaActual = Math.max(1, Math.min(numero, Math.max(1, totalPaginas)));
+                const inicio = (paginaActual - 1) * porPagina;
+                const fin = Math.min(inicio + porPagina, totalRegistros);
+
+                filas.forEach(function (fila, indice) {
+                    fila.style.display = (indice >= inicio && indice < fin) ? "" : "none";
+                });
+
+                resumen.textContent = "Mostrando " + (totalRegistros ? inicio + 1 : 0)
+                    + " - " + fin + " de " + totalRegistros + " registros";
+                controles.replaceChildren();
+
+                agregarBoton("«", paginaActual - 1, paginaActual <= 1,
+                    false, "Página anterior");
+
+                // Desplaza una ventana de hasta seis páginas; no genera todos los botones.
+                let primera = Math.max(1, paginaActual - 2);
+                let ultima = Math.min(totalPaginas, primera + maximoBotones - 1);
+                primera = Math.max(1, ultima - maximoBotones + 1);
+
+                for (let pagina = primera; pagina <= ultima; pagina++) {
+                    agregarBoton(String(pagina), pagina, false, pagina === paginaActual,
+                        "Ir a la página " + pagina);
+                }
+
+                agregarBoton("»", paginaActual + 1, paginaActual >= totalPaginas,
+                    false, "Página siguiente");
+            }
+
+            mostrarPagina(1);
+        }
+    </script>
 
         <script>
             iniciarPaginacion("tablaHistorial", 10);

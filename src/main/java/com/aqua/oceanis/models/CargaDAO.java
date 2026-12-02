@@ -4,6 +4,8 @@ package com.aqua.oceanis.models;
 import java.sql.*;
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 public class CargaDAO {
 
@@ -453,6 +455,49 @@ public class CargaDAO {
     }
 
     // ==========================================
+    // CONSTRUIR CARGA CON CACHE POR CONSULTA
+    // Evita consultar varias veces el mismo atraque o cliente
+    // al recorrer el listado. No cambia el contrato del DAO.
+    // ==========================================
+
+    private Carga ConstruirCargaConCache(
+            ResultSet rs,
+            AtraqueDAO atraqueDAO,
+            ClienteDAO clienteDAO,
+            Map<Integer, Atraque> cacheAtraques,
+            Map<Integer, Cliente> cacheClientes) throws SQLException {
+
+        int idatraque = rs.getInt("idatraque");
+        int idcliente = rs.getInt("idcliente");
+
+        Atraque atraque = cacheAtraques.get(idatraque);
+        if (atraque == null) {
+            atraque = atraqueDAO.ObtenerAtraquePorId(idatraque);
+            if (atraque != null) {
+                cacheAtraques.put(idatraque, atraque);
+            }
+        }
+
+        Cliente cliente = cacheClientes.get(idcliente);
+        if (cliente == null) {
+            cliente = clienteDAO.ObtenerClientePorId(idcliente);
+            if (cliente != null) {
+                cacheClientes.put(idcliente, cliente);
+            }
+        }
+
+        return new Carga(
+                rs.getInt("id"),
+                atraque,
+                cliente,
+                rs.getString("descripcion"),
+                rs.getBigDecimal("peso"),
+                rs.getString("unidad_medida"),
+                rs.getString("tipo")
+        );
+    }
+
+    // ==========================================
     // MOSTRAR CARGAS ACTIVAS
     // ==========================================
 
@@ -475,14 +520,18 @@ public class CargaDAO {
 
             AtraqueDAO atraqueDAO = new AtraqueDAO();
             ClienteDAO clienteDAO = new ClienteDAO();
+            Map<Integer, Atraque> cacheAtraques = new HashMap<>();
+            Map<Integer, Cliente> cacheClientes = new HashMap<>();
 
             while (rs.next()) {
 
-                Carga carga = ConstruirCarga(
-                        rs,
-                        atraqueDAO,
-                        clienteDAO
-                );
+                Carga carga = ConstruirCargaConCache(
+                            rs,
+                            atraqueDAO,
+                            clienteDAO,
+                            cacheAtraques,
+                            cacheClientes
+                    );
 
                 lista.add(carga);
             }
@@ -530,15 +579,19 @@ public class CargaDAO {
 
             AtraqueDAO atraqueDAO = new AtraqueDAO();
             ClienteDAO clienteDAO = new ClienteDAO();
+            Map<Integer, Atraque> cacheAtraques = new HashMap<>();
+            Map<Integer, Cliente> cacheClientes = new HashMap<>();
 
             try (ResultSet rs = ps.executeQuery()) {
 
                 while (rs.next()) {
 
-                    Carga carga = ConstruirCarga(
+                    Carga carga = ConstruirCargaConCache(
                             rs,
                             atraqueDAO,
-                            clienteDAO
+                            clienteDAO,
+                            cacheAtraques,
+                            cacheClientes
                     );
 
                     lista.add(carga);

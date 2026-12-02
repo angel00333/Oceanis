@@ -51,6 +51,76 @@
     <link rel="stylesheet"
           href="resources/css/Oceanis_dark.css">
 
+<!-- ESTILOS SOLO PARA LOS SELECTORES BUSCABLES DE BARCO Y MUELLE -->
+    <style>
+        .ocean-buscador-relacion {
+            position: relative;
+        }
+        /* El select original sigue enviando el ID al servlet, pero no ocupa espacio. */
+        .ocean-select-relacion-original {
+            display: none !important;
+        }
+        .ocean-buscador-relacion .ocean-buscar-en-select {
+            display: block;
+            width: 100%;
+            padding-left: 43px !important;
+            padding-right: 37px !important;
+            text-overflow: ellipsis;
+        }
+        .ocean-buscador-relacion .ocean-buscador-icono,
+        .ocean-buscador-relacion .ocean-buscador-flecha {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            color: #9eabc2;
+            z-index: 2;
+            font-size: 14px;
+            line-height: 1;
+        }
+        .ocean-buscador-relacion .ocean-buscador-icono { left: 15px; }
+        .ocean-buscador-relacion .ocean-buscador-flecha { right: 13px; }
+        .ocean-resultados-relacion {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: calc(100% + 4px);
+            z-index: 1080;
+            max-height: 220px;
+            overflow-y: auto;
+            border: 1px solid #596781;
+            border-radius: 6px;
+            background: #172038;
+            color: #edf2ff;
+            box-shadow: 0 8px 24px rgba(0,0,0,.4);
+        }
+        .ocean-resultados-relacion[hidden] { display: none !important; }
+        .ocean-resultados-relacion button {
+            display: block;
+            width: 100%;
+            padding: 10px 12px;
+            border: 0;
+            border-bottom: 1px solid #33415c;
+            background: transparent;
+            color: inherit;
+            text-align: left;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        .ocean-resultados-relacion button:hover,
+        .ocean-resultados-relacion button:focus,
+        .ocean-resultados-relacion button.ocean-opcion-activa {
+            background: #365076;
+            color: #fff;
+            outline: none;
+        }
+        .ocean-resultados-relacion .ocean-resultados-aviso {
+            padding: 10px 12px;
+            color: #bbc8df;
+            font-size: 12px;
+        }
+    </style>
+
 </head>
 
 <body class="ocean-dashboard-page">
@@ -425,17 +495,38 @@
 
                         <div class="mb-3">
 
-                            <label for="nuevoBarcoAtraque"
+                            <label for="buscadorNuevoBarcoAtraque"
                                    class="form-label">
 
                                 Barco
 
                             </label>
 
+                            <div class="ocean-buscador-relacion">
+                                <i class="fa-solid fa-magnifying-glass ocean-buscador-icono" aria-hidden="true"></i>
+                                <input id="buscadorNuevoBarcoAtraque"
+                                       type="text"
+                                       class="form-control ocean-buscar-en-select"
+                                       data-select-objetivo="nuevoBarcoAtraque"
+                                       role="combobox"
+                                       aria-label="Buscar barco"
+                                       aria-autocomplete="list"
+                                       aria-controls="resultadosNuevoBarcoAtraque"
+                                       aria-haspopup="listbox"
+                                       aria-expanded="false"
+                                       autocomplete="off"
+                                       placeholder="Buscar por nombre o tipo de barco..."
+                                       required>
+                                <i class="fa-solid fa-chevron-down ocean-buscador-flecha" aria-hidden="true"></i>
+                                <div id="resultadosNuevoBarcoAtraque" class="ocean-resultados-relacion" role="listbox" hidden></div>
+                            </div>
+
                             <select id="nuevoBarcoAtraque"
                                     name="barco"
-                                    class="form-select"
-                                    required>
+                                    class="form-select ocean-select-relacion-original"
+                                     aria-hidden="true"
+                                     tabindex="-1"
+                                     hidden>
 
                                 <option value="">
                                     Seleccione un barco
@@ -460,17 +551,38 @@
 
                         <div class="mb-3">
 
-                            <label for="nuevoMuelleAtraque"
+                            <label for="buscadorNuevoMuelleAtraque"
                                    class="form-label">
 
                                 Muelle
 
                             </label>
 
+                            <div class="ocean-buscador-relacion">
+                                <i class="fa-solid fa-magnifying-glass ocean-buscador-icono" aria-hidden="true"></i>
+                                <input id="buscadorNuevoMuelleAtraque"
+                                       type="text"
+                                       class="form-control ocean-buscar-en-select"
+                                       data-select-objetivo="nuevoMuelleAtraque"
+                                       role="combobox"
+                                       aria-label="Buscar muelle"
+                                       aria-autocomplete="list"
+                                       aria-controls="resultadosNuevoMuelleAtraque"
+                                       aria-haspopup="listbox"
+                                       aria-expanded="false"
+                                       autocomplete="off"
+                                       placeholder="Buscar muelle, puerto o estado..."
+                                       required>
+                                <i class="fa-solid fa-chevron-down ocean-buscador-flecha" aria-hidden="true"></i>
+                                <div id="resultadosNuevoMuelleAtraque" class="ocean-resultados-relacion" role="listbox" hidden></div>
+                            </div>
+
                             <select id="nuevoMuelleAtraque"
                                     name="muelle"
-                                    class="form-select"
-                                    required>
+                                    class="form-select ocean-select-relacion-original"
+                                     aria-hidden="true"
+                                     tabindex="-1"
+                                     hidden>
 
                                 <option value="">
                                     Seleccione un muelle
@@ -650,17 +762,38 @@
 
                         <div class="mb-3">
 
-                            <label for="editarBarcoAtraque"
+                            <label for="buscadorEditarBarcoAtraque"
                                    class="form-label">
 
                                 Barco
 
                             </label>
 
+                            <div class="ocean-buscador-relacion">
+                                <i class="fa-solid fa-magnifying-glass ocean-buscador-icono" aria-hidden="true"></i>
+                                <input id="buscadorEditarBarcoAtraque"
+                                       type="text"
+                                       class="form-control ocean-buscar-en-select"
+                                       data-select-objetivo="editarBarcoAtraque"
+                                       role="combobox"
+                                       aria-label="Buscar barco"
+                                       aria-autocomplete="list"
+                                       aria-controls="resultadosEditarBarcoAtraque"
+                                       aria-haspopup="listbox"
+                                       aria-expanded="false"
+                                       autocomplete="off"
+                                       placeholder="Buscar por nombre o tipo de barco..."
+                                       required>
+                                <i class="fa-solid fa-chevron-down ocean-buscador-flecha" aria-hidden="true"></i>
+                                <div id="resultadosEditarBarcoAtraque" class="ocean-resultados-relacion" role="listbox" hidden></div>
+                            </div>
+
                             <select id="editarBarcoAtraque"
                                     name="barco"
-                                    class="form-select"
-                                    required>
+                                    class="form-select ocean-select-relacion-original"
+                                     aria-hidden="true"
+                                     tabindex="-1"
+                                     hidden>
 
                                 <option value="">
                                     Seleccione un barco
@@ -685,17 +818,38 @@
 
                         <div class="mb-3">
 
-                            <label for="editarMuelleAtraque"
+                            <label for="buscadorEditarMuelleAtraque"
                                    class="form-label">
 
                                 Muelle
 
                             </label>
 
+                            <div class="ocean-buscador-relacion">
+                                <i class="fa-solid fa-magnifying-glass ocean-buscador-icono" aria-hidden="true"></i>
+                                <input id="buscadorEditarMuelleAtraque"
+                                       type="text"
+                                       class="form-control ocean-buscar-en-select"
+                                       data-select-objetivo="editarMuelleAtraque"
+                                       role="combobox"
+                                       aria-label="Buscar muelle"
+                                       aria-autocomplete="list"
+                                       aria-controls="resultadosEditarMuelleAtraque"
+                                       aria-haspopup="listbox"
+                                       aria-expanded="false"
+                                       autocomplete="off"
+                                       placeholder="Buscar muelle, puerto o estado..."
+                                       required>
+                                <i class="fa-solid fa-chevron-down ocean-buscador-flecha" aria-hidden="true"></i>
+                                <div id="resultadosEditarMuelleAtraque" class="ocean-resultados-relacion" role="listbox" hidden></div>
+                            </div>
+
                             <select id="editarMuelleAtraque"
                                     name="muelle"
-                                    class="form-select"
-                                    required>
+                                    class="form-select ocean-select-relacion-original"
+                                     aria-hidden="true"
+                                     tabindex="-1"
+                                     hidden>
 
                                 <option value="">
                                     Seleccione un muelle
@@ -832,6 +986,160 @@
     <script src="resources/js/bootstrap.bundle.min.js"></script>
     <script src="resources/js/pagination.js"></script>
     <script src="resources/js/modales.js"></script>
+
+<!-- BÚSQUEDA INTEGRADA DE BARCO Y MUELLE (AMBOS MODALES) -->
+    <script>
+        (function () {
+            function normalizar(texto) {
+                return String(texto || "")
+                    .normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g, "")
+                    .toLowerCase().trim();
+            }
+
+            document.querySelectorAll(".ocean-buscar-en-select").forEach(function (buscador) {
+                const selector = document.getElementById(buscador.dataset.selectObjetivo);
+                const contenedor = buscador.closest(".ocean-buscador-relacion");
+                const resultados = contenedor.querySelector(".ocean-resultados-relacion");
+                if (!selector || !resultados) return;
+
+                // Conserva los IDs reales y las opciones recibidas desde el servidor.
+                const catalogo = Array.from(selector.options).filter(function (opcion) {
+                    return opcion.value !== "" && !opcion.disabled;
+                });
+                let coincidencias = [];
+                let indiceActivo = -1;
+
+                function textoOpcion(opcion) {
+                    return opcion.textContent.trim().replace(/\s+/g, " ");
+                }
+
+                function cerrar() {
+                    resultados.hidden = true;
+                    buscador.setAttribute("aria-expanded", "false");
+                    indiceActivo = -1;
+                }
+
+                function sincronizarDesdeSelect() {
+                    const opcion = selector.options[selector.selectedIndex];
+                    buscador.value = selector.value && opcion ? textoOpcion(opcion) : "";
+                    buscador.setCustomValidity("");
+                }
+
+                function seleccionar(opcion) {
+                    selector.value = opcion.value;
+                    buscador.value = textoOpcion(opcion);
+                    buscador.setCustomValidity("");
+                    selector.dispatchEvent(new Event("change", { bubbles: true }));
+                    cerrar();
+                }
+
+                function destacar() {
+                    resultados.querySelectorAll("button[data-resultado]").forEach(function (boton, indice) {
+                        boton.classList.toggle("ocean-opcion-activa", indice === indiceActivo);
+                        boton.setAttribute("aria-selected", String(indice === indiceActivo));
+                        if (indice === indiceActivo) boton.scrollIntoView({ block: "nearest" });
+                    });
+                }
+
+                function filtrar() {
+                    const filtro = normalizar(buscador.value);
+                    coincidencias = catalogo.filter(function (opcion) {
+                        return normalizar(textoOpcion(opcion)).includes(filtro);
+                    });
+                    indiceActivo = -1;
+                    resultados.replaceChildren();
+
+                    coincidencias.slice(0, 15).forEach(function (opcion, indice) {
+                        const boton = document.createElement("button");
+                        boton.type = "button";
+                        boton.dataset.resultado = String(indice);
+                        boton.setAttribute("role", "option");
+                        boton.setAttribute("aria-selected", "false");
+                        boton.textContent = textoOpcion(opcion);
+                        boton.addEventListener("click", function () { seleccionar(opcion); });
+                        resultados.appendChild(boton);
+                    });
+
+                    if (coincidencias.length === 0 || coincidencias.length > 15) {
+                        const aviso = document.createElement("div");
+                        aviso.className = "ocean-resultados-aviso";
+                        aviso.textContent = coincidencias.length === 0
+                            ? "No se encontraron coincidencias."
+                            : "Se muestran 15 de " + coincidencias.length + ". Escribe más para precisar.";
+                        resultados.appendChild(aviso);
+                    }
+                    resultados.hidden = false;
+                    buscador.setAttribute("aria-expanded", "true");
+                }
+
+                buscador.addEventListener("focus", filtrar);
+                buscador.addEventListener("input", function () {
+                    // Si se escribe otra cosa, se invalida la elección anterior.
+                    selector.value = "";
+                    buscador.setCustomValidity("");
+                    filtrar();
+                });
+                buscador.addEventListener("keydown", function (evento) {
+                    if (evento.key === "Escape") {
+                        cerrar();
+                        return;
+                    }
+                    if (evento.key === "ArrowDown" || evento.key === "ArrowUp") {
+                        evento.preventDefault();
+                        if (resultados.hidden) filtrar();
+                        const disponibles = Math.min(15, coincidencias.length);
+                        if (!disponibles) return;
+                        indiceActivo = evento.key === "ArrowDown"
+                            ? Math.min(disponibles - 1, indiceActivo + 1)
+                            : (indiceActivo < 0 ? disponibles - 1 : Math.max(0, indiceActivo - 1));
+                        destacar();
+                    } else if (evento.key === "Enter") {
+                        // Enter elige una opción, nunca envía por accidente el formulario.
+                        evento.preventDefault();
+                        if (resultados.hidden) return;
+                        const posicion = indiceActivo >= 0 ? indiceActivo : 0;
+                        if (coincidencias[posicion]) seleccionar(coincidencias[posicion]);
+                    }
+                });
+
+                // modales.js sigue asignando los valores al SELECT original en edición.
+                selector.addEventListener("change", sincronizarDesdeSelect);
+                const modal = buscador.closest(".modal");
+                if (modal) {
+                    modal.addEventListener("shown.bs.modal", function () {
+                        sincronizarDesdeSelect();
+                        cerrar();
+                    });
+                    modal.addEventListener("hidden.bs.modal", cerrar);
+                }
+                document.addEventListener("pointerdown", function (evento) {
+                    if (!contenedor.contains(evento.target)) cerrar();
+                });
+            });
+
+            // El texto visible debe corresponder a un ID seleccionado en la relación ER.
+            document.querySelectorAll(".ocean-buscar-en-select").forEach(function (buscador) {
+                const formulario = buscador.closest("form");
+                if (!formulario || formulario.dataset.validacionRelaciones) return;
+                formulario.dataset.validacionRelaciones = "1";
+                formulario.addEventListener("submit", function (evento) {
+                    for (const campo of formulario.querySelectorAll(".ocean-buscar-en-select")) {
+                        const select = document.getElementById(campo.dataset.selectObjetivo);
+                        campo.setCustomValidity(select && select.value
+                            ? ""
+                            : "Seleccione una opción válida de la lista.");
+                        if (!campo.checkValidity()) {
+                            evento.preventDefault();
+                            campo.reportValidity();
+                            campo.focus();
+                            return;
+                        }
+                    }
+                });
+            });
+        })();
+    </script>
 
     <script>
         iniciarPaginacion("tablaAtraques", 20);
