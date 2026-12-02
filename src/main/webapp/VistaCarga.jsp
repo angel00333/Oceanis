@@ -109,76 +109,6 @@
         }
     </style>
 
-    <!-- ESTILOS EXCLUSIVOS DE LOS BUSCADORES DE ATRAQUE Y CLIENTE -->
-    <style>
-        .ocean-buscador-relacion {
-            position: relative;
-        }
-        /* El select original sigue enviando el ID al servlet, pero no ocupa espacio. */
-        .ocean-select-relacion-original {
-            display: none !important;
-        }
-        .ocean-buscador-relacion .ocean-buscar-en-select {
-            display: block;
-            width: 100%;
-            padding-left: 43px !important;
-            padding-right: 37px !important;
-            text-overflow: ellipsis;
-        }
-        .ocean-buscador-relacion .ocean-buscador-icono,
-        .ocean-buscador-relacion .ocean-buscador-flecha {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            pointer-events: none;
-            color: #9eabc2;
-            z-index: 2;
-            font-size: 14px;
-            line-height: 1;
-        }
-        .ocean-buscador-relacion .ocean-buscador-icono { left: 15px; }
-        .ocean-buscador-relacion .ocean-buscador-flecha { right: 13px; }
-        .ocean-resultados-relacion {
-            position: absolute;
-            left: 0;
-            right: 0;
-            top: calc(100% + 4px);
-            z-index: 1080;
-            max-height: 220px;
-            overflow-y: auto;
-            border: 1px solid #596781;
-            border-radius: 6px;
-            background: #172038;
-            color: #edf2ff;
-            box-shadow: 0 8px 24px rgba(0,0,0,.4);
-        }
-        .ocean-resultados-relacion[hidden] { display: none !important; }
-        .ocean-resultados-relacion button {
-            display: block;
-            width: 100%;
-            padding: 10px 12px;
-            border: 0;
-            border-bottom: 1px solid #33415c;
-            background: transparent;
-            color: inherit;
-            text-align: left;
-            font-size: 13px;
-            cursor: pointer;
-        }
-        .ocean-resultados-relacion button:hover,
-        .ocean-resultados-relacion button:focus,
-        .ocean-resultados-relacion button.ocean-opcion-activa {
-            background: #365076;
-            color: #fff;
-            outline: none;
-        }
-        .ocean-resultados-relacion .ocean-resultados-aviso {
-            padding: 10px 12px;
-            color: #bbc8df;
-            font-size: 12px;
-        }
-    </style>
-
 </head>
 
 <body class="ocean-dashboard-page">
@@ -302,14 +232,14 @@
                                     <c:out value="${cg.id}"/>
                                 </td>
 
-                                <!-- ATRAQUE -->
+                                  <!-- ATRAQUE -->
 
                                 <td>
                                     <i class="fa-solid fa-ship ocean-carga-atraque-icon"></i>
 
-                                    #<c:out value="${cg.atraque.id}"/>
+                                    #<c:out value="${cg.atraque.id}"/> - <c:out value="${cg.atraque.barco.nombre}"/>
                                 </td>
-
+                                
                                 <!-- CLIENTE -->
 
                                 <td>
@@ -484,9 +414,12 @@
                             </label>
 
                             <!-- Control visible único: búsqueda + selección -->
-                            <div class="ocean-buscador-relacion">
-                                <i class="fa-solid fa-magnifying-glass ocean-buscador-icono" aria-hidden="true"></i>
-                                <input id="buscadorNuevoAtraqueCarga"
+                            <div class="position-relative ocean-buscador-relacion">
+                                <div class="input-group">
+                                    <span class="input-group-text" aria-hidden="true">
+                                        <i class="fa-solid fa-magnifying-glass"></i>
+                                    </span>
+                                    <input id="buscadorNuevoAtraqueCarga"
                                        type="text"
                                        class="form-control ocean-buscar-en-select"
                                        data-select-objetivo="nuevoAtraqueCarga"
@@ -499,14 +432,17 @@
                                        autocomplete="off"
                                        placeholder="Escribe el número de atraque o nombre del barco..."
                                        required>
-                                <i class="fa-solid fa-chevron-down ocean-buscador-flecha" aria-hidden="true"></i>
-                                <div id="resultadosNuevoAtraqueCarga" class="ocean-resultados-relacion" role="listbox" hidden></div>
+                                    <span class="input-group-text" aria-hidden="true">
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                    </span>
+                                </div>
+                                <div id="resultadosNuevoAtraqueCarga" class="dropdown-menu dropdown-menu-dark w-100 shadow" role="listbox"></div>
                             </div>
 
                             <!-- Se mantiene el SELECT para modales.js y para enviar el ID original. -->
                             <select id="nuevoAtraqueCarga"
                                     name="atraque"
-                                    class="form-select ocean-select-relacion-original"
+                                    class="form-select d-none"
                                     aria-hidden="true"
                                     tabindex="-1"
                                     hidden>
@@ -542,9 +478,12 @@
                             </label>
 
                             <!-- Control visible único: búsqueda + selección -->
-                            <div class="ocean-buscador-relacion">
-                                <i class="fa-solid fa-magnifying-glass ocean-buscador-icono" aria-hidden="true"></i>
-                                <input id="buscadorNuevoClienteCarga"
+                            <div class="position-relative ocean-buscador-relacion">
+                                <div class="input-group">
+                                    <span class="input-group-text" aria-hidden="true">
+                                        <i class="fa-solid fa-magnifying-glass"></i>
+                                    </span>
+                                    <input id="buscadorNuevoClienteCarga"
                                        type="text"
                                        class="form-control ocean-buscar-en-select"
                                        data-select-objetivo="nuevoClienteCarga"
@@ -557,14 +496,17 @@
                                        autocomplete="off"
                                        placeholder="Escribe el nombre del cliente..."
                                        required>
-                                <i class="fa-solid fa-chevron-down ocean-buscador-flecha" aria-hidden="true"></i>
-                                <div id="resultadosNuevoClienteCarga" class="ocean-resultados-relacion" role="listbox" hidden></div>
+                                    <span class="input-group-text" aria-hidden="true">
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                    </span>
+                                </div>
+                                <div id="resultadosNuevoClienteCarga" class="dropdown-menu dropdown-menu-dark w-100 shadow" role="listbox"></div>
                             </div>
 
                             <!-- Se mantiene el SELECT para modales.js y para enviar el ID original. -->
                             <select id="nuevoClienteCarga"
                                     name="cliente"
-                                    class="form-select ocean-select-relacion-original"
+                                    class="form-select d-none"
                                     aria-hidden="true"
                                     tabindex="-1"
                                     hidden>
@@ -765,9 +707,12 @@
                             </label>
 
                             <!-- Control visible único: búsqueda + selección -->
-                            <div class="ocean-buscador-relacion">
-                                <i class="fa-solid fa-magnifying-glass ocean-buscador-icono" aria-hidden="true"></i>
-                                <input id="buscadorEditarAtraqueCarga"
+                            <div class="position-relative ocean-buscador-relacion">
+                                <div class="input-group">
+                                    <span class="input-group-text" aria-hidden="true">
+                                        <i class="fa-solid fa-magnifying-glass"></i>
+                                    </span>
+                                    <input id="buscadorEditarAtraqueCarga"
                                        type="text"
                                        class="form-control ocean-buscar-en-select"
                                        data-select-objetivo="editarAtraqueCarga"
@@ -780,14 +725,17 @@
                                        autocomplete="off"
                                        placeholder="Escribe el número de atraque o nombre del barco..."
                                        required>
-                                <i class="fa-solid fa-chevron-down ocean-buscador-flecha" aria-hidden="true"></i>
-                                <div id="resultadosEditarAtraqueCarga" class="ocean-resultados-relacion" role="listbox" hidden></div>
+                                    <span class="input-group-text" aria-hidden="true">
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                    </span>
+                                </div>
+                                <div id="resultadosEditarAtraqueCarga" class="dropdown-menu dropdown-menu-dark w-100 shadow" role="listbox"></div>
                             </div>
 
                             <!-- Se mantiene el SELECT para modales.js y para enviar el ID original. -->
                             <select id="editarAtraqueCarga"
                                     name="atraque"
-                                    class="form-select ocean-select-relacion-original"
+                                    class="form-select d-none"
                                     aria-hidden="true"
                                     tabindex="-1"
                                     hidden>
@@ -823,9 +771,12 @@
                             </label>
 
                             <!-- Control visible único: búsqueda + selección -->
-                            <div class="ocean-buscador-relacion">
-                                <i class="fa-solid fa-magnifying-glass ocean-buscador-icono" aria-hidden="true"></i>
-                                <input id="buscadorEditarClienteCarga"
+                            <div class="position-relative ocean-buscador-relacion">
+                                <div class="input-group">
+                                    <span class="input-group-text" aria-hidden="true">
+                                        <i class="fa-solid fa-magnifying-glass"></i>
+                                    </span>
+                                    <input id="buscadorEditarClienteCarga"
                                        type="text"
                                        class="form-control ocean-buscar-en-select"
                                        data-select-objetivo="editarClienteCarga"
@@ -838,14 +789,17 @@
                                        autocomplete="off"
                                        placeholder="Escribe el nombre del cliente..."
                                        required>
-                                <i class="fa-solid fa-chevron-down ocean-buscador-flecha" aria-hidden="true"></i>
-                                <div id="resultadosEditarClienteCarga" class="ocean-resultados-relacion" role="listbox" hidden></div>
+                                    <span class="input-group-text" aria-hidden="true">
+                                        <i class="fa-solid fa-chevron-down"></i>
+                                    </span>
+                                </div>
+                                <div id="resultadosEditarClienteCarga" class="dropdown-menu dropdown-menu-dark w-100 shadow" role="listbox"></div>
                             </div>
 
                             <!-- Se mantiene el SELECT para modales.js y para enviar el ID original. -->
                             <select id="editarClienteCarga"
                                     name="cliente"
-                                    class="form-select ocean-select-relacion-original"
+                                    class="form-select d-none"
                                     aria-hidden="true"
                                     tabindex="-1"
                                     hidden>
@@ -1002,7 +956,7 @@
             document.querySelectorAll(".ocean-buscar-en-select").forEach(function (buscador) {
                 const selector = document.getElementById(buscador.dataset.selectObjetivo);
                 const contenedor = buscador.closest(".ocean-buscador-relacion");
-                const resultados = contenedor.querySelector(".ocean-resultados-relacion");
+                const resultados = contenedor.querySelector(".dropdown-menu");
                 if (!selector || !resultados) return;
 
                 // Conserva los IDs reales y las opciones recibidas desde el servidor.
@@ -1017,7 +971,7 @@
                 }
 
                 function cerrar() {
-                    resultados.hidden = true;
+                    resultados.classList.remove("show");
                     buscador.setAttribute("aria-expanded", "false");
                     indiceActivo = -1;
                 }
@@ -1038,7 +992,7 @@
 
                 function destacar() {
                     resultados.querySelectorAll("button[data-resultado]").forEach(function (boton, indice) {
-                        boton.classList.toggle("ocean-opcion-activa", indice === indiceActivo);
+                        boton.classList.toggle("active", indice === indiceActivo);
                         boton.setAttribute("aria-selected", String(indice === indiceActivo));
                         if (indice === indiceActivo) boton.scrollIntoView({ block: "nearest" });
                     });
@@ -1055,6 +1009,7 @@
                     coincidencias.slice(0, 15).forEach(function (opcion, indice) {
                         const boton = document.createElement("button");
                         boton.type = "button";
+                        boton.className = "dropdown-item text-wrap";
                         boton.dataset.resultado = String(indice);
                         boton.setAttribute("role", "option");
                         boton.setAttribute("aria-selected", "false");
@@ -1065,13 +1020,13 @@
 
                     if (coincidencias.length === 0 || coincidencias.length > 15) {
                         const aviso = document.createElement("div");
-                        aviso.className = "ocean-resultados-aviso";
+                        aviso.className = "dropdown-item-text small";
                         aviso.textContent = coincidencias.length === 0
                             ? "No se encontraron coincidencias."
                             : "Se muestran 15 de " + coincidencias.length + ". Escribe más para precisar.";
                         resultados.appendChild(aviso);
                     }
-                    resultados.hidden = false;
+                    resultados.classList.add("show");
                     buscador.setAttribute("aria-expanded", "true");
                 }
 
@@ -1089,7 +1044,7 @@
                     }
                     if (evento.key === "ArrowDown" || evento.key === "ArrowUp") {
                         evento.preventDefault();
-                        if (resultados.hidden) filtrar();
+                        if (!resultados.classList.contains("show")) filtrar();
                         const disponibles = Math.min(15, coincidencias.length);
                         if (!disponibles) return;
                         indiceActivo = evento.key === "ArrowDown"
@@ -1099,7 +1054,7 @@
                     } else if (evento.key === "Enter") {
                         // Enter elige una opción, nunca envía por accidente el formulario.
                         evento.preventDefault();
-                        if (resultados.hidden) return;
+                        if (!resultados.classList.contains("show")) return;
                         const posicion = indiceActivo >= 0 ? indiceActivo : 0;
                         if (coincidencias[posicion]) seleccionar(coincidencias[posicion]);
                     }
